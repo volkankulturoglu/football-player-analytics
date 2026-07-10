@@ -7,4 +7,4 @@ def export_data(df, output_path):
 
     df.to_csv(output_path, index=False)
 
-    print(f"Data successfully exported to: {output_path}")
+    
