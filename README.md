@@ -1,14 +1,33 @@
-# Football Player Analytics Pipeline
+# Football Player Analytics | ETL Pipeline & SQL Analytics
 
-A modular Python data pipeline for loading, cleaning, transforming, and exporting football player data.
+A modular project that processes FIFA player data through an ETL pipeline and performs SQL-based exploratory analysis.
 
-This project was created to practice data engineering concepts such as ETL pipelines, feature engineering, and modular Python project structure.
+The project uses publicly available FIFA player data to demonstrate data engineering concepts including ETL pipelines, data cleaning, feature engineering, SQLite integration, and SQL analytics while following a modular Python project structure.
+
+---
+
+## Dataset
+
+The project is based on publicly available FIFA player data containing attributes such as:
+
+- Player Name
+- Age
+- Nationality
+- Club
+- Position
+- Overall Rating
+- Potential
+- Market Value
+- Wage
+- Player Statistics
+
+The dataset is used for educational purposes to practice data engineering and SQL analytics techniques.
 
 ---
 
 ## Project Structure
 
-```
+```text
 football-player-analytics/
 
 ├── data/
@@ -18,11 +37,18 @@ football-player-analytics/
 ├── notebooks/
 │   └── exploration.ipynb
 │
+├── queries/
+│   ├── *.sql
+│
 ├── src/
-│   ├── load_data.py
 │   ├── clean_data.py
+│   ├── config.py
+│   ├── export_data.py
+│   ├── export_sqlite.py
 │   ├── feature_engineering.py
-│   └── export_data.py
+│   ├── load_data.py
+│   ├── logger.py
+│   └── sql_queries.py
 │
 ├── main.py
 ├── requirements.txt
@@ -31,19 +57,46 @@ football-player-analytics/
 
 ---
 
+## Project Workflow
+
+```text
+Raw FIFA Player Data
+        │
+        ▼
+   Data Loading
+        │
+        ▼
+   Data Cleaning
+        │
+        ▼
+Feature Engineering
+        │
+        ▼
+ Export to SQLite
+        │
+        ▼
+   SQL Analysis
+```
+
+---
+
 ## Features
 
-- Load raw football player data
-- Basic data cleaning
+- Modular ETL pipeline
+- Configurable project structure
+- Data cleaning and preprocessing
 - Feature engineering
-- Export processed dataset
-- Modular project structure
+- Logging support
+- Export processed data to CSV
+- Export processed data to SQLite
+- SQL-based exploratory analysis
+- Organized SQL queries for reusability
 
 ---
 
 ## Feature Engineering
 
-The pipeline creates several new features:
+The pipeline creates several additional features, including:
 
 - `potential_gap`
 - `is_young_player`
@@ -52,54 +105,79 @@ The pipeline creates several new features:
 
 ---
 
+## Current SQL Analysis
+
+The project currently includes SQL analyses such as:
+
+- Player ranking analysis
+- Position-based statistics
+- Age distribution analysis
+- Team performance exploration
+
+The SQL scripts are organized inside the `queries/` directory and executed against the SQLite database.
+
+---
+
 ## Technologies
 
 - Python
 - Pandas
+- SQLite
+- SQL
 - Jupyter Notebook
-- Matplotlib
+- Git
+- GitHub
 
 ---
 
 ## How to Run
 
-Clone the repository
+Clone the repository:
 
 ```bash
-git clone <repository_url>
+git clone https://github.com/volkankulturoglu/football-player-analytics.git
 ```
 
-Install dependencies
+Navigate to the project directory:
+
+```bash
+cd football-player-analytics
+```
+
+Install the required packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the pipeline
+Run the pipeline:
 
 ```bash
 python main.py
 ```
 
-The processed dataset will be exported to:
+After execution:
 
-```
-data/processed/
-```
-
----
-
-## Future Improvements
-
-- SQLite database export
-- Data validation
-- Logging
-- Unit testing
-- Docker support
-- Automated pipeline execution
+- The cleaned dataset is exported to `data/processed/`
+- A SQLite database is generated automatically
+- SQL queries can be executed against the generated database
 
 ---
 
-## Author
+## Future Improvements and Roadmap
 
-Volkan K.
+- [x] Modular ETL Pipeline
+- [x] Data Cleaning & Preprocessing
+- [x] Feature Engineering
+- [x] CSV Export
+- [x] SQLite Database Integration
+- [x] Initial SQL Analysis
+- [ ] Advanced SQL Analysis (CTEs & Window Functions)
+- [ ] Additional SQL Business Questions
+- [ ] Python Data Visualization
+- [ ] Interactive Dashboard (Power BI or Streamlit)
+- [ ] Query Performance Optimization
+- [ ] Documentation for SQL Queries
+
+---
+
